@@ -1,0 +1,16 @@
+apiVersion: inference.ai.platform.io/v1alpha1
+kind: InferenceEndpoint
+metadata:
+  labels:
+    app.kubernetes.io/name: inference-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: inferenceendpoint-sample
+spec:
+    model: facebook/opt-125m
+    replicas: 1
+    storage:
+      size: 10Gi
+    gpu:
+     enabled: false
+     count: 0
+     memoryUtilization: "0.8"
